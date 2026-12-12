@@ -428,7 +428,7 @@ PAGES["contact.html"] = (
           var reqId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("req-" + Date.now());
           function openMailto() {
             var subject = "Vision Entertainment Inquiry: " + service;
-            var body = message + "\n\n---\nFrom: " + name + " <" + email + ">\nRef: " + reqId;
+            var body = message + "\\n\\n---\\nFrom: " + name + " <" + email + ">\\nRef: " + reqId;
             window.location.href = "mailto:visionentertainment2020@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
           }
           if (endpoint) {
