@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Studies | Vision Entertainment</title>
+  <meta name="description" content= + html.escape(desc) + >
+  <link rel="canonical" href= + canon + >
+  <meta name="theme-color" content="#0B0A0E">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Vision Entertainment">
+  <meta property="og:title" content= + html.escape(full_title) + >
+  <meta property="og:description" content= + html.escape(desc) + >
+  <meta property="og:type" content="website">
+  <meta property="og:url" content= + canon + >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">VE</span>
+        <span class="brand-text">Vision <span class="gold">Entertainment</span></span>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="ai-automation.html">AI Automation</a><a href="software-development.html">Software & APIs</a><a href="video-film-production.html">Video & Film</a><a href="music-video-production.html">Music Videos</a><a href="portfolio.html">Portfolio</a><a href="case-studies.html" aria-current="page">Case Studies</a><a href="vision-music.html">Vision Music</a><a href="contact.html">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main" class="site-main">
+    <section class="page-header">
+      <p class="eyebrow">Architecture &amp; Outcomes</p>
+      <h1>Case <span class="gold">Studies</span></h1>
+      <p class="lead">How we solve real media, mobile product, and workflow-reliability challenges.</p>
+    </section>
+    <section class="section">
+      <article class="card case-study">
+        <span class="kicker">Case Study 01 &middot; Streaming Product</span>
+        <h2>Vision Music: Dedicated Streaming for Oromo &amp; Ethiopian Artists</h2>
+        <p><strong>Challenge:</strong> Listeners across Ethiopia and the diaspora lacked a fast, mobile-friendly streaming home tailored to Oromo and Ethiopian catalogs, lyrics, and variable mobile bandwidth.</p>
+        <p><strong>Architecture:</strong> Built a cross-platform Flutter application backed by Firebase authentication and data, Cloudflare DNS/CDN, and a lightweight web player at <a href="https://visionmusic.et/" target="_blank" rel="noopener">visionmusic.et</a>. Engineered adaptive audio quality tiers (including a phone-speaker-verified 64 kbps mobile tier plus Wi-Fi and download tiers) and loudness-matched blind remaster checks.</p>
+        <p><strong>Current Status:</strong> Web player live at <code>visionmusic.et</code>; Android app (<code>com.visionmusic.app</code>) active in Google Play testing; iOS release in review workflow.</p>
+      </article>
+      <article class="card case-study">
+        <span class="kicker">Case Study 02 &middot; Workflow Reliability</span>
+        <h2>Master Hub: Auditing 13,509 Executions Across 83 n8n Workflows</h2>
+        <p><strong>Challenge:</strong> HTTP 200 webhook responses in multi-agent automation can mask silent downstream drops, duplicate replays, or unbound approvals.</p>
+        <p><strong>Architecture:</strong> Built a central n8n control plane with leased task dispatch, atomic idempotency keys, explicit owner-approval gates, and an independent execution-verification watchdog. Audited 13,509 historical runs across 83 workflows, manually traced end-to-end delivery across 14 representative pipelines, and validated deterministic verifier checks against 13 synthetic failure modes.</p>
+        <p><strong>Outcome:</strong> Eliminated silent false-positive completions and separated zero-cost deterministic transport acknowledgments from paid LLM inference.</p>
+      </article>
+      <article class="card case-study">
+        <span class="kicker">Case Study 03 &middot; Media Post-Production</span>
+        <h2>Scaling a 1.07M-Subscriber Video &amp; 25,000-Track Audio Archive</h2>
+        <p><strong>Challenge:</strong> High-volume music video post-production and historical audio preservation require repeatable color, editorial sync, and catalog hygiene.</p>
+        <p><strong>Architecture:</strong> Combined DaVinci Resolve grading pipelines with custom FFmpeg scripts for automated scene detection, shot matching, and beat-aligned editorial cuts, while indexing more than 25,000 Afaan Oromo audio items.</p>
+        <p><strong>Outcome:</strong> Consistent theatrical visual identity across major YouTube premieres including <em>Gumgume</em> (9.9M+ views) and <em>Marartuu</em>.</p>
+      </article>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <p class="footer-brand">Vision <span class="gold">Entertainment</span></p>
+        <p class="muted">Creative Production, AI Automation & Digital Technology</p>
+        <p class="muted">Founded by Birra Gemedi &middot; Operating since 2020</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Platforms &amp; Channels</p>
+        <ul class="footer-list">
+          <li><a href= + VM_URL +  target="_blank" rel="noopener">Vision Music (visionmusic.et)</a></li>
+          <li><a href= + YT_HANDLE +  target="_blank" rel="noopener">YouTube (@visionentertainment4507)</a></li>
+          <li><a href= + IG_URL +  target="_blank" rel="noopener">Instagram (@visionentertainment2020)</a></li>
+          <li><a href= + GH_URL +  target="_blank" rel="noopener">Engineering Repositories (GitHub)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Company &amp; Legal</p>
+        <ul class="footer-list">
+          <li><a href="about.html">About &amp; Leadership</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2020&ndash;2026 Vision Entertainment LLC. Contact: <a href="mailto:visionentertainment2020@gmail.com">visionentertainment2020@gmail.com</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("menu-btn");
+      var nav = document.getElementById("site-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

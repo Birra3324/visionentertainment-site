@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video &amp; Film Production | Vision Entertainment</title>
+  <meta name="description" content= + html.escape(desc) + >
+  <link rel="canonical" href= + canon + >
+  <meta name="theme-color" content="#0B0A0E">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Vision Entertainment">
+  <meta property="og:title" content= + html.escape(full_title) + >
+  <meta property="og:description" content= + html.escape(desc) + >
+  <meta property="og:type" content="website">
+  <meta property="og:url" content= + canon + >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">VE</span>
+        <span class="brand-text">Vision <span class="gold">Entertainment</span></span>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="ai-automation.html">AI Automation</a><a href="software-development.html">Software & APIs</a><a href="video-film-production.html" aria-current="page">Video & Film</a><a href="music-video-production.html">Music Videos</a><a href="portfolio.html">Portfolio</a><a href="case-studies.html">Case Studies</a><a href="vision-music.html">Vision Music</a><a href="contact.html">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main" class="site-main">
+    <section class="page-header">
+      <p class="eyebrow">Visual Storytelling</p>
+      <h1>Video &amp; <span class="gold">Film Production</span></h1>
+      <p class="lead">From location scouting and principal photography to precision editing and theatrical color grading in DaVinci Resolve.</p>
+    </section>
+    <section class="section">
+      <h2>Production Disciplines</h2><div class="card-grid">
+<article class="card"><span class="kicker">Pre-Production</span><h3>Creative Direction &amp; Location Story</h3><p>Treatment development, shot lists, cultural and regional location planning, and clear usage-rights agreements before cameras roll.</p></article>
+<article class="card"><span class="kicker">Production</span><h3>Cinematography &amp; Lighting</h3><p>Cinema-camera capture, natural and shaped lighting setups, movement choreography, and multi-angle performance coverage.</p></article>
+<article class="card"><span class="kicker">Post-Production</span><h3>Editing &amp; DaVinci Resolve Color</h3><p>Rhythm-locked editorial cuts, FFmpeg scene-detection assisted assembly, shot matching, and custom color pipelines delivered for 4K digital release.</p></article>
+<article class="card"><span class="kicker">Brand & Documentary</span><h3>Location &amp; Cultural Short Films</h3><p>Behind-the-scenes stories and partner spotlights connecting regional hospitality, travel, and creative craft with an engaged global audience.</p></article>
+</div>      <p style="margin-top:24px"><a class="btn btn-primary" href="contact.html">Book a Production Consultation</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <p class="footer-brand">Vision <span class="gold">Entertainment</span></p>
+        <p class="muted">Creative Production, AI Automation & Digital Technology</p>
+        <p class="muted">Founded by Birra Gemedi &middot; Operating since 2020</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Platforms &amp; Channels</p>
+        <ul class="footer-list">
+          <li><a href= + VM_URL +  target="_blank" rel="noopener">Vision Music (visionmusic.et)</a></li>
+          <li><a href= + YT_HANDLE +  target="_blank" rel="noopener">YouTube (@visionentertainment4507)</a></li>
+          <li><a href= + IG_URL +  target="_blank" rel="noopener">Instagram (@visionentertainment2020)</a></li>
+          <li><a href= + GH_URL +  target="_blank" rel="noopener">Engineering Repositories (GitHub)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Company &amp; Legal</p>
+        <ul class="footer-list">
+          <li><a href="about.html">About &amp; Leadership</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2020&ndash;2026 Vision Entertainment LLC. Contact: <a href="mailto:visionentertainment2020@gmail.com">visionentertainment2020@gmail.com</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("menu-btn");
+      var nav = document.getElementById("site-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

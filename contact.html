@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Vision Entertainment</title>
+  <meta name="description" content= + html.escape(desc) + >
+  <link rel="canonical" href= + canon + >
+  <meta name="theme-color" content="#0B0A0E">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Vision Entertainment">
+  <meta property="og:title" content= + html.escape(full_title) + >
+  <meta property="og:description" content= + html.escape(desc) + >
+  <meta property="og:type" content="website">
+  <meta property="og:url" content= + canon + >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">VE</span>
+        <span class="brand-text">Vision <span class="gold">Entertainment</span></span>
+      </a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="ai-automation.html">AI Automation</a><a href="software-development.html">Software & APIs</a><a href="video-film-production.html">Video & Film</a><a href="music-video-production.html">Music Videos</a><a href="portfolio.html">Portfolio</a><a href="case-studies.html">Case Studies</a><a href="vision-music.html">Vision Music</a><a href="contact.html" aria-current="page">Contact</a></nav>
+    </div>
+  </header>
+  <main id="main" class="site-main">
+    <section class="page-header">
+      <p class="eyebrow">Get in Touch</p>
+      <h1>Start a <span class="gold">Conversation</span></h1>
+      <p class="lead">Tell us about your production, automation workflow, or software integration. Every inquiry receives a direct human review.</p>
+    </section>
+    <section class="section contact-grid">
+      <form id="contact-form" class="card contact-form" method="post" action="" data-endpoint="" novalidate>
+        <h2>Project Inquiry</h2>
+        <label for="c-name">Your Name <span aria-hidden="true">*</span></label>
+        <input id="c-name" name="name" type="text" required maxlength="120" autocomplete="name">
+        <label for="c-email">Email Address <span aria-hidden="true">*</span></label>
+        <input id="c-email" name="email" type="email" required maxlength="160" autocomplete="email">
+        <label for="c-service">Service Area</label>
+        <select id="c-service" name="service">
+          <option value="AI Automation & Agents">AI Automation &amp; n8n Workflows</option>
+          <option value="Software & API Integration">Software Development &amp; API Integration</option>
+          <option value="Music Video Production">Music Video Production</option>
+          <option value="Video & Film Production">Video &amp; Film Production</option>
+          <option value="Vision Music / Artist Inquiry">Vision Music / Artist Inquiry</option>
+        </select>
+        <label for="c-message">Project Details <span aria-hidden="true">*</span></label>
+        <textarea id="c-message" name="message" rows="5" required maxlength="4000" placeholder="Timeline, goals, and any links or systems involved..."></textarea>
+        <div class="hp-wrap" aria-hidden="true">
+          <label for="c-company-url">Leave this field blank</label>
+          <input id="c-company-url" name="company_url" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn btn-primary" type="submit">Send Inquiry</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <aside class="card contact-aside">
+        <h2>Direct Channels</h2>
+        <ul class="contact-list">
+          <li><strong>Email:</strong> <a href="mailto:visionentertainment2020@gmail.com">visionentertainment2020@gmail.com</a></li>
+          <li><strong>Vision Music:</strong> <a href="https://visionmusic.et/" target="_blank" rel="noopener">visionmusic.et</a></li>
+          <li><strong>YouTube:</strong> <a href="https://www.youtube.com/@visionentertainment4507" target="_blank" rel="noopener">@visionentertainment4507</a></li>
+          <li><strong>Instagram:</strong> <a href="https://www.instagram.com/visionentertainment2020/" target="_blank" rel="noopener">@visionentertainment2020</a></li>
+        </ul>
+        <h3>What Happens Next</h3>
+        <p class="muted">We review project scope, confirm rights or technical requirements, and reply by email with clear next steps.</p>
+      </aside>
+    </section>
+    <script>
+      (function () {
+        var form = document.getElementById("contact-form");
+        var status = document.getElementById("form-status");
+        if (!form) return;
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var data = new FormData(form);
+          if (data.get("company_url")) return;
+          var name = (data.get("name") || "").toString().trim();
+          var email = (data.get("email") || "").toString().trim();
+          var service = (data.get("service") || "").toString().trim();
+          var message = (data.get("message") || "").toString().trim();
+          if (!name || !email || email.indexOf("@") < 1 || !message) {
+            status.textContent = "Please enter your name, a valid email address, and project details.";
+            return;
+          }
+          var endpoint = (form.getAttribute("data-endpoint") || "").trim();
+          var reqId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("req-" + Date.now());
+          function openMailto() {
+            var subject = "Vision Entertainment Inquiry: " + service;
+            var body = message + "
+
+---
+From: " + name + " <" + email + ">
+Ref: " + reqId;
+            window.location.href = "mailto:visionentertainment2020@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+          }
+          if (endpoint) {
+            status.textContent = "Sending inquiry...";
+            fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ request_id: reqId, idempotency_key: "ve-contact-" + reqId, source: "visionentertainment.et/contact", name: name, email: email, service: service, message: message })
+            }).then(function (r) {
+              if (r.ok) { status.textContent = "Thank you — your inquiry was received (reference " + reqId.slice(0, 8) + ")."; }
+              else { status.textContent = "Opening your email client to complete delivery..."; openMailto(); }
+            }).catch(function () { status.textContent = "Opening your email client to complete delivery..."; openMailto(); });
+          } else {
+            status.textContent = "Opening your email client with your inquiry pre-filled...";
+            openMailto();
+          }
+        });
+      })();
+    </script>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <p class="footer-brand">Vision <span class="gold">Entertainment</span></p>
+        <p class="muted">Creative Production, AI Automation & Digital Technology</p>
+        <p class="muted">Founded by Birra Gemedi &middot; Operating since 2020</p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Platforms &amp; Channels</p>
+        <ul class="footer-list">
+          <li><a href= + VM_URL +  target="_blank" rel="noopener">Vision Music (visionmusic.et)</a></li>
+          <li><a href= + YT_HANDLE +  target="_blank" rel="noopener">YouTube (@visionentertainment4507)</a></li>
+          <li><a href= + IG_URL +  target="_blank" rel="noopener">Instagram (@visionentertainment2020)</a></li>
+          <li><a href= + GH_URL +  target="_blank" rel="noopener">Engineering Repositories (GitHub)</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Company &amp; Legal</p>
+        <ul class="footer-list">
+          <li><a href="about.html">About &amp; Leadership</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy.html">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2020&ndash;2026 Vision Entertainment LLC. Contact: <a href="mailto:visionentertainment2020@gmail.com">visionentertainment2020@gmail.com</a></p>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var btn = document.getElementById("menu-btn");
+      var nav = document.getElementById("site-nav");
+      if (btn && nav) {
+        btn.addEventListener("click", function () {
+          var open = nav.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
