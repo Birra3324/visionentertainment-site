@@ -48,26 +48,26 @@ def render_page(filename, title, desc, body_html):
     canon = "https://www.visionentertainment.et/" + canon_path
     full_title = ("Vision Entertainment — " + title) if filename == "index.html" else (title + " | Vision Entertainment")
     schema_tag = ('<script type="application/ld+json">%s</script>' % ORG_SCHEMA) if filename == "index.html" else ""
-    return """<!doctype html>
+    return f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>""" + html.escape(full_title) + """</title>
-  <meta name="description" content="""" + html.escape(desc) + """">
-  <link rel="canonical" href="""" + canon + """">
+  <title>{html.escape(full_title)}</title>
+  <meta name="description" content="{html.escape(desc)}">
+  <link rel="canonical" href="{canon}">
   <meta name="theme-color" content="#0B0A0E">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta property="og:site_name" content="Vision Entertainment">
-  <meta property="og:title" content="""" + html.escape(full_title) + """">
-  <meta property="og:description" content="""" + html.escape(desc) + """">
+  <meta property="og:title" content="{html.escape(full_title)}">
+  <meta property="og:description" content="{html.escape(desc)}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="""" + canon + """">
+  <meta property="og:url" content="{canon}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  """ + schema_tag + """
+  {schema_tag}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -78,26 +78,26 @@ def render_page(filename, title, desc, body_html):
         <span class="brand-text">Vision <span class="gold">Entertainment</span></span>
       </a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">""" + nav_links + """</nav>
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">{nav_links}</nav>
     </div>
   </header>
   <main id="main" class="site-main">
-""" + body_html + """
+{body_html}
   </main>
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-col">
         <p class="footer-brand">Vision <span class="gold">Entertainment</span></p>
-        <p class="muted">""" + TAGLINE + """</p>
+        <p class="muted">{TAGLINE}</p>
         <p class="muted">Founded by Birra Gemedi &middot; Operating since 2020</p>
       </div>
       <div class="footer-col">
         <p class="footer-heading">Platforms &amp; Channels</p>
         <ul class="footer-list">
-          <li><a href="""" + VM_URL + """" target="_blank" rel="noopener">Vision Music (visionmusic.et)</a></li>
-          <li><a href="""" + YT_HANDLE + """" target="_blank" rel="noopener">YouTube (@visionentertainment4507)</a></li>
-          <li><a href="""" + IG_URL + """" target="_blank" rel="noopener">Instagram (@visionentertainment2020)</a></li>
-          <li><a href="""" + GH_URL + """" target="_blank" rel="noopener">Engineering Repositories (GitHub)</a></li>
+          <li><a href="{VM_URL}" target="_blank" rel="noopener">Vision Music (visionmusic.et)</a></li>
+          <li><a href="{YT_HANDLE}" target="_blank" rel="noopener">YouTube (@visionentertainment4507)</a></li>
+          <li><a href="{IG_URL}" target="_blank" rel="noopener">Instagram (@visionentertainment2020)</a></li>
+          <li><a href="{GH_URL}" target="_blank" rel="noopener">Engineering Repositories (GitHub)</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -112,20 +112,20 @@ def render_page(filename, title, desc, body_html):
       </div>
     </div>
     <div class="footer-bottom">
-      <p>&copy; 2020&ndash;2026 Vision Entertainment LLC. Contact: <a href="mailto:""" + EMAIL + """">""" + EMAIL + """</a></p>
+      <p>&copy; 2020&ndash;2026 Vision Entertainment LLC. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
     </div>
   </footer>
   <script>
-    (function () {
+    (function () {{
       var btn = document.getElementById("menu-btn");
       var nav = document.getElementById("site-nav");
-      if (btn && nav) {
-        btn.addEventListener("click", function () {
+      if (btn && nav) {{
+        btn.addEventListener("click", function () {{
           var open = nav.classList.toggle("is-open");
           btn.setAttribute("aria-expanded", open ? "true" : "false");
-        });
-      }
-    })();
+        }});
+      }}
+    }})();
   </script>
 </body>
 </html>
